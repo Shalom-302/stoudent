@@ -28,7 +28,7 @@ const STATUSES = [
   { value: 'dismissed', label: 'Rejetés' },
 ] as const;
 
-/** STOUDENT reports, grouped by content: the most-reported first. */
+/** STOODENT reports, grouped by content: the most-reported first. */
 export function ModerationQueue() {
   const queryClient = useQueryClient();
   const [status, setStatus] = React.useState<(typeof STATUSES)[number]['value']>('open');

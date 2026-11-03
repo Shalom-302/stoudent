@@ -78,7 +78,7 @@ async def notify_first_answer(*, user_id: int, question_x_id: str, title: str) -
         return
 
     short = title if len(title) <= 70 else title[:67].rstrip() + '…'
-    text = f'STOUDENT : quelqu’un a répondu à ta question « {short} ».'
+    text = f'STOODENT : quelqu’un a répondu à ta question « {short} ».'
     if settings.SITE_URL:
         text += f'\n{settings.SITE_URL.rstrip("/")}/questions/{question_x_id}'
     try:

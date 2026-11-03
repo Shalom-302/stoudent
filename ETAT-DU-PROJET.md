@@ -1,7 +1,7 @@
-# STOUDENT — état du projet
+# STOODENT — état du projet
 
 > Le mini réseau social d'entraide des étudiants **de toutes les filières du BTS**.
-> Concept : `STOUDENT_note_de_concept_MVP.docx`. Backed by Kortex.
+> Concept : `STOODENT_note_de_concept_MVP.docx`. Backed by Kortex.
 
 Point d'avancement au **30 octobre 2026**. En production sur
 **https://stoudent.kortex.sbs** (Dokploy, images GHCR). Ce document décrit ce
@@ -39,7 +39,7 @@ Le périmètre MVP de la note de concept est couvert, ressources comprises.
 |---|---|
 | **Inscription** | Numéro WhatsApp (identifiant), pseudo public, **filière obligatoire**, établissement et niveau facultatifs, « étudiant » ou « professeur ». E-mail facultatif (les admins se connectent par e-mail). |
 | **Vérification** | Code WhatsApp à l'inscription via gowa, porté de shaapi (`OTP_ENABLED`). Quota d'envois par numéro. |
-| **Session** | Seul un jeton est gardé dans le navigateur, jamais le mot de passe. Cookie httpOnly de 60 jours, renouvelé à chaque visite : ouvrir un lien STOUDENT reconnecte. Une session par appareil. |
+| **Session** | Seul un jeton est gardé dans le navigateur, jamais le mot de passe. Cookie httpOnly de 60 jours, renouvelé à chaque visite : ouvrir un lien STOODENT reconnecte. Une session par appareil. |
 | **Mot de passe oublié** | Code WhatsApp dédié, même réponse que le numéro existe ou non. Toutes les sessions sont fermées après le changement. |
 | **Profil > compte** | Changer son mot de passe (les autres appareils sont déconnectés), ajouter ou changer son numéro (code envoyé au nouveau), **supprimer son compte**. |
 | **Consentement WhatsApp** | Case décochée par défaut, horodatée, révocable dans le profil. |
@@ -125,7 +125,7 @@ poids dans la note → documents qui préparent chaque épreuve.
 
 - **Sur le site** : cloche 🔔 avec compteur (nouvelle réponse, meilleure
   réponse, validation prof, merci). Ouvrir la cloche marque tout comme lu.
-- **Sur WhatsApp** : un seul message court, *« STOUDENT : quelqu'un a répondu à
+- **Sur WhatsApp** : un seul message court, *« STOODENT : quelqu'un a répondu à
   ta question « … » »* + le lien. **Une fois par question**, à la première
   réponse, pour les membres qui ont donné leur accord. Plafond de 3 messages par
   heure et par personne, pour protéger le numéro gowa.
@@ -265,7 +265,7 @@ données : `contact@kortexdigital.net` (constante `PRIVACY_CONTACT`).
 ## 6. Décisions et écarts assumés
 
 - **Bibliothèque en liens, pas en fichiers.** Citer la source ne donne pas le
-  droit de recopier un PDF : STOUDENT relève titre et lien (en respectant le
+  droit de recopier un PDF : STOODENT relève titre et lien (en respectant le
   robots.txt de fomesoutra), l'étudiant télécharge chez l'hébergeur. Héberger
   des fichiers demanderait l'accord écrit des auteurs ou du site. Scribd est
   exclu (conditions d'utilisation, compte requis).
@@ -346,7 +346,7 @@ conversion de chemins de Git Bash (`MSYS_NO_PATHCONV=1`).
 
 Assistant IA (payant, avec quota gratuit), messagerie privée, application
 mobile, partenariat avec fomesoutra, dépôt de cours par les professeurs
-vérifiés (hébergés par STOUDENT, avec leur accord).
+vérifiés (hébergés par STOODENT, avec leur accord).
 
 ---
 
@@ -376,7 +376,7 @@ vérifiés (hébergés par STOUDENT, avec leur accord).
 
 # Annexe — le labo virtuel (onglet Lab)
 
-Ex-SignalLab, intégré à STOUDENT sans changement de fond. Point d'avancement du
+Ex-SignalLab, intégré à STOODENT sans changement de fond. Point d'avancement du
 labo au **18 septembre 2026**, toujours valable.
 
 ## A. En une phrase

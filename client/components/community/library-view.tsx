@@ -28,7 +28,17 @@ import { Input, Textarea } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/features/auth/auth-provider';
-import { BTS_FILIERES, FILIERE_GROUPS, LEGACY_FILIERES, PRIVACY_CONTACT, RESOURCE_KINDS, TRONC_COMMUN, kindLabel } from '@/lib/community';
+import {
+  BTS_FILIERES,
+  FILIERE_GROUPS,
+  FILIERE_SUGGESTIONS,
+  LEGACY_FILIERES,
+  PRIVACY_CONTACT,
+  RESOURCE_KINDS,
+  TRONC_COMMUN,
+  filiereName,
+  kindLabel,
+} from '@/lib/community';
 import { cn } from '@/lib/utils';
 import { communityService, type ResourcePayload, type ResourceSort } from '@/services/community';
 import { studentService } from '@/services/student';
@@ -52,7 +62,7 @@ const KIND_ICONS: Record<ResourceKind, React.ComponentType<{ className?: string 
  * The BTS library, organised on the official programme (DECO / MESRS):
  * filière -> épreuves with their coefficients -> the sujets, corrigés, cours
  * and TD that prepare each one. Every entry links to the site that hosts the
- * document, credited by name; STOUDENT never keeps a copy.
+ * document, credited by name; STOODENT never keeps a copy.
  */
 export function LibraryView() {
   const router = useRouter();
@@ -69,6 +79,13 @@ export function LibraryView() {
     page: Number(params.get('page') ?? 1) || 1,
   };
   const [search, setSearch] = React.useState(filters.q ?? '');
+
+  // A member outside the BTS lands on their own filière's shelf; the BTS
+  // programme (épreuves, coefficients) only makes sense for BTS filières.
+  const { user } = useAuth();
+  const me = useQuery({ queryKey: ['student'], queryFn: studentService.me, enabled: Boolean(user) });
+  const mine = normalizeFiliere(me.data?.filiere?.trim() || null);
+  const outsideBts = Boolean(mine) && !isBtsShelf(mine!);
 
   // Filters live in the URL so a shelf can be shared on WhatsApp.
   const go = (changes: Record<string, string | undefined>, reset = false) => {
@@ -99,14 +116,27 @@ export function LibraryView() {
           className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:28px_28px]"
         />
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Bibliothèque BTS</p>
-          <h1 className="mt-2 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            Le programme officiel de ta filière, épreuve par épreuve.
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-white/70">
-            Les épreuves et coefficients du MESRS, et pour chacune les sujets, corrigés, cours et TD qui la
-            préparent. {facets.data ? `${facets.data.total} documents, ` : ''}source et auteur toujours cités.
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Bibliothèque</p>
+          {outsideBts ? (
+            <>
+              <h1 className="mt-2 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                Les cours, TD et sujets de ta filière.
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm text-white/70">
+                Partagés par les étudiants et les professeurs, avec leur source et leur auteur toujours cités.
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className="mt-2 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                Le programme officiel de ta filière, épreuve par épreuve.
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm text-white/70">
+                Pour le BTS : les épreuves et coefficients du MESRS, et pour chacune les sujets, corrigés, cours et TD
+                qui la préparent. {facets.data ? `${facets.data.total} documents, ` : ''}source et auteur toujours cités.
+              </p>
+            </>
+          )}
           <form
             className="mt-6 flex max-w-2xl gap-2"
             onSubmit={(e) => {
@@ -142,8 +172,12 @@ export function LibraryView() {
         />
       ) : shelf ? (
         <EpreuveShelf filters={filters} go={go} />
+      ) : filters.filiere && !isBtsShelf(filters.filiere) ? (
+        <OpenShelf filters={filters} go={go} />
       ) : filters.filiere ? (
         <FiliereProgramme code={filters.filiere} go={go} />
+      ) : outsideBts ? (
+        <OpenShelf filters={{ ...filters, filiere: mine }} go={go} mine />
       ) : (
         <FilierePicker go={go} />
       )}
@@ -157,6 +191,32 @@ export function LibraryView() {
 }
 
 type Go = (changes: Record<string, string | undefined>, reset?: boolean) => void;
+
+const BTS_SHELVES = new Set([...BTS_FILIERES.map((f) => f.code.toLowerCase()), ...Object.keys(FILIERE_GROUPS).map((k) => k.toLowerCase())]);
+
+/** BTS filières (and their shared shelves) have an official programme; others do not. */
+function isBtsShelf(code: string): boolean {
+  return BTS_SHELVES.has(code.toLowerCase());
+}
+
+/** Any other filière (UFR, prépa, école…): its documents, newest first. */
+function OpenShelf({ filters, go, mine = false }: { filters: Filters; go: Go; mine?: boolean }) {
+  const name = filiereName(filters.filiere!);
+  return (
+    <section className="mt-8">
+      {!mine && <Breadcrumb go={go} items={[{ label: name }]} />}
+      <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+        {mine && <span className="block text-xs font-semibold uppercase tracking-widest text-ink-400">Ta filière</span>}
+        {name}
+      </h2>
+      <DocumentList
+        filters={filters}
+        go={go}
+        emptyHint={`Pas encore de document en ${name}. Sois le premier à en partager un.`}
+      />
+    </section>
+  );
+}
 
 function normalizeFiliere(code: string | null): string | undefined {
   if (!code) return undefined;
@@ -625,7 +685,7 @@ function DocumentRow({ doc }: { doc: ResourceItem }) {
                 · Auteur : <span className="text-ink-600">{doc.original_author}</span>
               </span>
             )}
-            {opens > 0 && <span>· consulté {opens} fois sur STOUDENT</span>}
+            {opens > 0 && <span>· consulté {opens} fois sur STOODENT</span>}
           </p>
         </div>
       </div>
@@ -655,7 +715,7 @@ function CopyrightNote({ sources }: { sources: { value: string; count: number }[
         <Scale className="h-3.5 w-3.5" aria-hidden /> Droits d’auteur
       </p>
       <p className="mt-2">
-        STOUDENT ne copie aucun document : chaque fiche renvoie vers le site qui le publie, avec sa source et son
+        STOODENT ne copie aucun document : chaque fiche renvoie vers le site qui le publie, avec sa source et son
         auteur. Les droits restent à leurs auteurs.
       </p>
       {sources.length > 0 && (
@@ -760,9 +820,9 @@ function SuggestForm({
         <Input id="r-filiere" list="r-filieres" required maxLength={100} {...field('filiere')} />
         <datalist id="r-filieres">
           <option value={TRONC_COMMUN} />
-          {BTS_FILIERES.map((f) => (
-            <option key={f.code} value={f.code}>
-              {f.name}
+          {FILIERE_SUGGESTIONS.map((f) => (
+            <option key={f.value} value={f.value}>
+              {f.label}
             </option>
           ))}
         </datalist>

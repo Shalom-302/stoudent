@@ -31,7 +31,7 @@ router = APIRouter(prefix='/auth', tags=['Auth'])
 
 @router.post(
     '/register',
-    summary='Create a STOUDENT account (WhatsApp number, pseudo, filière)',
+    summary='Create a STOODENT account (WhatsApp number, pseudo, filière)',
     # Per-IP guard, kept loose (CI mobile carriers share IPs); the real anti-spam
     # limit is per phone number in otp_service.
     dependencies=[Depends(RateLimiter(times=10, minutes=10))],

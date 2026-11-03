@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input, Textarea } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
-import { BTS_FILIERES } from '@/lib/community';
+import { FILIERE_SUGGESTIONS, labIsFor } from '@/lib/community';
 import { studentService, type UpdateProfilePayload } from '@/services/student';
 
 export default function ProfilePage() {
@@ -70,12 +70,14 @@ export default function ProfilePage() {
         <div className="mt-4 flex flex-wrap gap-3">
           <div className="rounded-xl bg-ink-900 px-4 py-2">
             <p className="font-display text-xl font-semibold text-white">{profile.data?.reputation ?? 0}</p>
-            <p className="text-[11px] text-white/70">réputation STOUDENT</p>
+            <p className="text-[11px] text-white/70">réputation STOODENT</p>
           </div>
-          <div className="rounded-xl bg-ink-50 px-4 py-2">
-            <p className="font-display text-xl font-semibold text-ink-900">{profile.data?.total_xp ?? 0}</p>
-            <p className="text-[11px] text-ink-500">XP labo</p>
-          </div>
+          {(labIsFor(profile.data?.filiere) || Boolean(profile.data?.total_xp)) && (
+            <div className="rounded-xl bg-ink-50 px-4 py-2">
+              <p className="font-display text-xl font-semibold text-ink-900">{profile.data?.total_xp ?? 0}</p>
+              <p className="text-[11px] text-ink-500">XP labo</p>
+            </div>
+          )}
         </div>
       </div>
 
@@ -83,7 +85,7 @@ export default function ProfilePage() {
         <CardHeader>
           <CardTitle>Identité</CardTitle>
           <CardDescription>
-            Votre filière et votre niveau apparaissent à côté de votre pseudo sur vos questions et réponses.
+            Votre filière et votre niveau apparaissent à côté de votre pseudo. Ils choisissent aussi ce que vous voyez en premier : les questions et documents de votre filière.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -121,9 +123,9 @@ export default function ProfilePage() {
                   maxLength={100}
                 />
                 <datalist id="profile-filieres">
-                  {BTS_FILIERES.map((f) => (
-                    <option key={f.code} value={f.code}>
-                      {f.name}
+                  {FILIERE_SUGGESTIONS.map((f) => (
+                    <option key={f.value} value={f.value}>
+                      {f.label}
                     </option>
                   ))}
                 </datalist>
@@ -134,7 +136,7 @@ export default function ProfilePage() {
                   id="institution"
                   value={form.institution ?? ''}
                   onChange={(event) => set('institution')(event.target.value)}
-                  placeholder="Lycée / IUT / centre de formation"
+                  placeholder="Nom de votre établissement"
                 />
               </div>
               <div className="space-y-1.5">
@@ -143,7 +145,7 @@ export default function ProfilePage() {
                   id="level"
                   value={form.level ?? ''}
                   onChange={(event) => set('level')(event.target.value)}
-                  placeholder="BTS RIT 1re année"
+                  placeholder="BTS 1, Licence 2, Master 1, Prépa…"
                 />
               </div>
             </div>
@@ -159,7 +161,7 @@ export default function ProfilePage() {
                 }}
               />
               <span>
-                <span className="font-medium text-ink-900">Infos STOUDENT sur WhatsApp</span>
+                <span className="font-medium text-ink-900">Infos STOODENT sur WhatsApp</span>
                 <br />
                 Un message quand quelqu’un répond à votre question (une fois par question), et les
                 dates d’examens. Votre numéro n’est jamais affiché ni partagé.

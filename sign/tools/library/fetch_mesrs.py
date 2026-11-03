@@ -14,7 +14,7 @@ import time
 import urllib.request
 
 BASE = 'https://bts.mesrs-ci.net'
-UA = 'STOUDENT/1.0 (+https://stoudent.kortex.sbs; contact@kortexdigital.net)'
+UA = 'STOODENT/1.0 (+https://stoudent.kortex.sbs; contact@kortexdigital.net)'
 DELAY = 3
 
 CARD = re.compile(r'href="/examen/epreuves/(\d+)">\s*<div class="bts-card">\s*<h3>\s*<b>\s*([^<]+?)\s*</b>\s*</h3>\s*<p>\s*([^<]+?)\s*</p>', re.S)

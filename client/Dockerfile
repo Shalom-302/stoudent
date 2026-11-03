@@ -1,4 +1,4 @@
-# STOUDENT web client (Next.js) — production image.
+# STOODENT web client (Next.js) — production image.
 # Built by .github/workflows/build.yml -> ghcr.io/<owner>/<repo>-web, run by
 # compose.image.yml next to the API. API_INTERNAL_URL is read at runtime by the
 # /api/v1 proxy (lib/server/proxy.ts), so the same image fits any domain.

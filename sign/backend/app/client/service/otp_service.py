@@ -4,7 +4,7 @@ A 6-digit code is sent to the member's phone through gowa
 (go-whatsapp-web-multidevice: ``POST {GOWA_URL}/send/message`` with HTTP Basic
 auth and body ``{"phone": "<digits>@s.whatsapp.net", "message": "..."}``). The
 code + attempt counter live in Redis with a TTL; verifying it flips
-``user.email_verified``. STOUDENT keys everything on the phone number, which is
+``user.email_verified``. STOODENT keys everything on the phone number, which is
 the account identifier. A gowa outage yields a clean error, never a stack trace.
 """
 import base64
@@ -22,9 +22,9 @@ _WA_SUFFIX = '@s.whatsapp.net'
 
 # A sign-up code must never reset a password, and vice versa.
 _MESSAGES = {
-    'signup': 'STOUDENT : votre code de vérification est {code}.',
-    'reset': 'STOUDENT : votre code pour choisir un nouveau mot de passe est {code}.',
-    'phone': 'STOUDENT : votre code pour confirmer ce nouveau numéro est {code}.',
+    'signup': 'STOODENT : votre code de vérification est {code}.',
+    'reset': 'STOODENT : votre code pour choisir un nouveau mot de passe est {code}.',
+    'phone': 'STOODENT : votre code pour confirmer ce nouveau numéro est {code}.',
 }
 
 

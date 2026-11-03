@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 
 /**
- * STOUDENT wordmark: a speech bubble (a question asked) holding a spark (the
+ * STOODENT wordmark: a speech bubble (a question asked) holding a spark (the
  * answer that unblocks it), next to the name.
  */
 export function Logo({ className, size = 'md' }: { className?: string; size?: 'md' | 'lg' }) {
@@ -25,7 +25,7 @@ export function Logo({ className, size = 'md' }: { className?: string; size?: 'm
           size === 'lg' ? 'text-2xl' : 'text-lg',
         )}
       >
-        STOUDENT
+        STOODENT
       </span>
     </span>
   );

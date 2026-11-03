@@ -7,88 +7,115 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * What a student from each filière actually finds on STOUDENT: one tab per
- * filière, its matières, and typical questions. Illustrative examples, labelled
- * as such on the page.
+ * What a student finds on STOODENT, whatever their system: one tab per system
+ * (BTS, université, ingénieur, prépa), its matières, and typical questions.
+ * Illustrative examples, labelled as such on the page.
  */
 const EXAMPLES = [
   {
-    code: 'RIT',
-    name: 'Réseaux Informatiques et Télécommunications',
+    code: 'BTS',
+    name: 'BTS : RIT, IDA, FCGE et les 30 autres filières',
     subjects: [
       {
-        name: 'Traitement du signal',
+        name: 'Réseaux & télécoms · RIT',
         questions: [
           'Pourquoi faut-il fe > 2·fmax pour échantillonner sans repliement ?',
-          'Quelle différence entre un filtre passe-bas et un passe-bande ?',
-        ],
-      },
-      {
-        name: 'GSM',
-        questions: [
           'À quoi sert le HLR par rapport au VLR dans un réseau GSM ?',
-          'Comment se déroule un handover entre deux BTS ?',
         ],
       },
       {
-        name: 'Transmission',
-        questions: [
-          'Pourquoi préférer la modulation QAM à l’ASK en haut débit ?',
-          'Quelle atténuation pour 20 km de fibre à 0,2 dB/km ?',
-        ],
-      },
-    ],
-  },
-  {
-    code: 'IDA',
-    name: 'Informatique Développeur d’Application',
-    subjects: [
-      {
-        name: 'Algorithmique',
-        questions: [
-          'Comment écrire une recherche dichotomique en pseudo-code ?',
-          'Quand utiliser une boucle Pour plutôt qu’une boucle TantQue ?',
-        ],
-      },
-      {
-        name: 'Merise',
+        name: 'Programmation · IDA',
         questions: [
           'Comment passer du MCD au MLD avec une association n,n ?',
-          'Que signifie une cardinalité 0,n côté client ?',
-        ],
-      },
-      {
-        name: 'Bases de données',
-        questions: [
           'Quelle requête SQL pour compter les commandes par client ?',
-          'À quoi sert une clé étrangère, et que se passe-t-il à la suppression ?',
         ],
       },
-    ],
-  },
-  {
-    code: 'FCGE',
-    name: 'Finance Comptabilité',
-    subjects: [
       {
-        name: 'Comptabilité générale',
+        name: 'Comptabilité · FCGE',
         questions: [
           'Comment enregistrer au journal l’achat d’un véhicule de société ?',
-          'Quelle différence entre une charge et une immobilisation ?',
-        ],
-      },
-      {
-        name: 'Fiscalité',
-        questions: [
-          'Comment calculer la TVA à décaisser du mois ?',
           'Comment retrouver le HT d’une facture de 590 000 F TTC ?',
         ],
       },
+    ],
+  },
+  {
+    code: 'Université',
+    name: 'Licence, Master, Doctorat : droit, économie, sciences, lettres…',
+    subjects: [
       {
-        name: 'Analyse financière',
+        name: 'Droit civil',
         questions: [
-          'Comment calculer le fonds de roulement à partir du bilan ?',
-          'Que signifie un BFR négatif pour l’entreprise ?',
+          'Quelle différence entre une nullité absolue et une nullité relative ?',
+          'Comment rédiger le plan d’un commentaire d’arrêt ?',
+        ],
+      },
+      {
+        name: 'Sciences économiques',
+        questions: [
+          'Comment interpréter une élasticité-prix égale à −2 ?',
+          'Quelle différence entre le PIB nominal et le PIB réel ?',
+        ],
+      },
+      {
+        name: 'Mathématiques · L1',
+        questions: [
+          'Comment montrer qu’une suite croissante et majorée converge ?',
+          'Quand utiliser une intégration par parties ?',
+        ],
+      },
+    ],
+  },
+  {
+    code: 'Ingénieur',
+    name: 'Grandes écoles et cycles ingénieur : génie civil, électronique, énergie…',
+    subjects: [
+      {
+        name: 'Résistance des matériaux',
+        questions: [
+          'Comment tracer le diagramme du moment fléchissant d’une poutre sur deux appuis ?',
+          'Que représente le module d’Young d’un acier ?',
+        ],
+      },
+      {
+        name: 'Électronique',
+        questions: [
+          'Pourquoi un amplificateur opérationnel idéal a-t-il V+ = V− ?',
+          'Comment calculer la fréquence de coupure d’un filtre RC ?',
+        ],
+      },
+      {
+        name: 'Thermodynamique',
+        questions: [
+          'Quelle différence entre une transformation isotherme et adiabatique ?',
+          'Comment calculer le rendement d’un cycle de Carnot ?',
+        ],
+      },
+    ],
+  },
+  {
+    code: 'Prépa',
+    name: 'Classes préparatoires : MPSI, PCSI, BCPST, ECG…',
+    subjects: [
+      {
+        name: 'Analyse',
+        questions: [
+          'Comment trouver un équivalent de ln(1 + x) en 0 ?',
+          'Quand peut-on intervertir limite et intégrale ?',
+        ],
+      },
+      {
+        name: 'Mécanique',
+        questions: [
+          'Pourquoi la période d’un pendule simple ne dépend pas de sa masse ?',
+          'Comment appliquer le théorème du moment cinétique ?',
+        ],
+      },
+      {
+        name: 'Chimie',
+        questions: [
+          'Comment équilibrer une réaction d’oxydoréduction en milieu acide ?',
+          'Que dit la loi de Le Chatelier sur un équilibre chauffé ?',
         ],
       },
     ],
@@ -104,15 +131,15 @@ export function ExampleQuestions() {
       <div className="reveal max-w-2xl">
         <p className="text-sm font-semibold uppercase tracking-widest text-ink-400">Exemples</p>
         <h2 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
-          Voici le genre de questions que vous trouverez sur STOUDENT.
+          Voici le genre de questions que vous trouverez sur STOODENT.
         </h2>
         <p className="mt-4 text-lg text-ink-500">
-          Chaque filière a ses matières. Choisissez la vôtre.
+          Chaque système a ses matières. Choisissez le vôtre.
         </p>
       </div>
 
       <div className="reveal mt-10">
-        <div role="tablist" aria-label="Filières" className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Systèmes de formation" className="flex flex-wrap gap-2">
           {EXAMPLES.map((f, i) => (
             <button
               key={f.code}
@@ -154,13 +181,13 @@ export function ExampleQuestions() {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-ink-400">
-            Exemples illustratifs. Et aussi : ELT, SEI, MSP, Gestion commerciale, Logistique…
+            Exemples illustratifs. Et aussi : médecine, lettres, agronomie, commerce, BTS ELT, SEI, logistique…
           </p>
           <Link
-            href={`/questions?filiere=${encodeURIComponent(filiere.code)}`}
+            href="/questions"
             className="inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4"
           >
-            Voir les questions {filiere.code} <ArrowRight className="h-4 w-4" />
+            Voir toutes les questions <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

@@ -76,7 +76,7 @@ class AuthService:
             if not obj.password:
                 raise errors.ForbiddenError(msg=translator.t('auth.enpty_password'))
             
-            # STOUDENT sign-up: the WhatsApp number identifies the account, the
+            # STOODENT sign-up: the WhatsApp number identifies the account, the
             # pseudo is what the community sees, the filière is mandatory.
             if not obj.phone:
                 raise errors.ForbiddenError(msg='Le numéro WhatsApp est obligatoire.')

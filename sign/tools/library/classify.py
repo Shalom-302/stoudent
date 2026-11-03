@@ -1,4 +1,4 @@
-"""Turn the raw fomesoutra listing into STOUDENT library entries.
+"""Turn the raw fomesoutra listing into STOODENT library entries.
 
 usage: python -I classify.py catalog.json [cours.json ...] out.json
 """

@@ -19,7 +19,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    """Consent to STOUDENT news on WhatsApp, timestamped.
+    """Consent to STOODENT news on WhatsApp, timestamped.
 
     Idempotent, like the previous one: on a fresh database student_profile is
     made by create_all at startup, already with these columns.

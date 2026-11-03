@@ -17,7 +17,7 @@ down_revision: Union[str, None] = 'e2a7c3d5f6b8'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
-# STOUDENT's first codes -> the official ones of bts.mesrs-ci.net.
+# STOODENT's first codes -> the official ones of bts.mesrs-ci.net.
 RENAMES = {'FC': 'FCGE', 'GC': 'GEC', 'GCB': 'GBAT', 'MMA': '2MA', 'CJ': 'CJPI', 'SDI': 'SIN'}
 TABLES = ('student_profile', 'question', 'resource')
 

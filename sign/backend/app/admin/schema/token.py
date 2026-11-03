@@ -19,7 +19,7 @@ class ConnectedUserInfo(SchemaBase):
     firstname: str | None = None
     lastname: str | None = None
     phone: str | None = None
-    # Optional since STOUDENT: phone-only accounts have no email.
+    # Optional since STOODENT: phone-only accounts have no email.
     email: str | None = None
     pseudo: str | None = None
     roles: list[GetRoleDetails] | None = None

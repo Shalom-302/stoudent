@@ -31,7 +31,7 @@ def _indexes(table: str) -> set[str]:
 
 
 def upgrade() -> None:
-    """STOUDENT: phone-first accounts, WhatsApp OTP, and the community tables.
+    """STOODENT: phone-first accounts, WhatsApp OTP, and the community tables.
 
     Written by hand and idempotent: the app runs ``create_all`` at startup, so
     the new tables may already exist when this runs - only the changes to

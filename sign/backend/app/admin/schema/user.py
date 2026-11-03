@@ -96,7 +96,7 @@ class UserLoginSchema(SchemaBase):
 
 class UserRegister(SchemaBase):
     password: str = Field(min_length=1, max_length=settings.PASSWORD_MAX_LENGTH)
-    # Optional for STOUDENT; the CLI still creates email-only admins.
+    # Optional for STOODENT; the CLI still creates email-only admins.
     email: EmailStr | None = None
     # International number, digits only (e.g. 2250152311124). Required by the
     # public register endpoint (checked in the service), used for the OTP.
@@ -106,7 +106,7 @@ class UserRegister(SchemaBase):
     institution: str | None = Field(default=None, max_length=200)
     level: str | None = Field(default=None, max_length=100)
     member_type: str = 'student'
-    # Consent to STOUDENT news on WhatsApp; unticked by default.
+    # Consent to STOODENT news on WhatsApp; unticked by default.
     whatsapp_opt_in: bool = False
 
     _check_password = field_validator('password')(validate_password_strength)

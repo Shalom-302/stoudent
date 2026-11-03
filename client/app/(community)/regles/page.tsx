@@ -37,7 +37,7 @@ const RULES = [
 export default function RulesPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-widest text-ink-400">STOUDENT</p>
+      <p className="text-sm font-semibold uppercase tracking-widest text-ink-400">STOODENT</p>
       <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight">Règles de la communauté</h1>
       <p className="mt-3 text-ink-500">Simples, parce qu’on est là pour apprendre ensemble.</p>
       <ol className="mt-10 space-y-6">

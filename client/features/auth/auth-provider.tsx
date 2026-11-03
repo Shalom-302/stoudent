@@ -32,7 +32,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const bootstrap = async () => {
       // No access token kept (expired, other tab cleared it, browser restarted):
       // the httpOnly refresh cookie may still hold a session. Opening any
-      // STOUDENT link then signs the member back in without a password.
+      // STOODENT link then signs the member back in without a password.
       if (!getToken() && !(mayHaveSession() && (await refreshAccessToken()))) {
         if (!cancelled) setLoading(false);
         return;

@@ -419,7 +419,7 @@ export interface LaplaceResult {
   inverse_latex?: string;
 }
 
-// -- Community (STOUDENT) ----------------------------------------------------
+// -- Community (STOODENT) ----------------------------------------------------
 
 export interface Paged<T> {
   items: T[];

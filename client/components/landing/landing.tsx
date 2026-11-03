@@ -10,7 +10,8 @@ import { BackedByKortex } from '@/components/brand/backed-by-kortex';
 import { ExampleQuestions } from '@/components/landing/example-questions';
 import { Logo } from '@/components/brand/logo';
 import { useAuth } from '@/features/auth/auth-provider';
-import { BTS_FILIERES } from '@/lib/community';
+import { SystemsTabs } from '@/components/landing/systems-tabs';
+import { SYSTEMS } from '@/lib/community';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,55 +37,55 @@ const STEPS = [
 ];
 
 const FEATURES = [
-  { title: 'Fil par filière', text: 'RIT, IDA, Télécoms, Gestion… filtrez par filière, matière ou mot-clé.' },
+  { title: 'Un fil, tous les campus', text: 'BTS, Licence, Master, prépa, ingénieur… filtrez par filière, matière ou mot-clé, sans jamais vous enfermer.' },
   { title: 'Votes & meilleure réponse', text: 'Les explications utiles remontent, la solution retenue est mise en avant.' },
   { title: 'Professeurs vérifiés', text: 'Les profs rejoignent la communauté et valident les réponses justes.' },
-  { title: 'Bibliothèque BTS', text: 'Sujets d’examen, corrigés, cours et TD classés par filière, matière et session, avec leur source.' },
+  { title: 'Bibliothèque', text: 'Sujets d’examen, corrigés, cours et TD avec leur source. Les sujets du BTS d’abord, les autres systèmes ensuite.' },
   { title: 'Recherche anti-doublons', text: 'Retrouvez la question déjà posée avant d’en ouvrir une nouvelle.' },
   { title: 'Modération', text: 'Signalement en un clic, contenus abusifs masqués, règles simples.' },
 ];
 
 /**
- * Hero demo: one question per filière, each in its own subject, so a visitor
- * from any BTS sees right away that STOUDENT is not a RIT-only space.
- * The second answer is always the one validated by a teacher.
+ * Hero demo: one question per training system, answered by someone from
+ * another school, so a visitor sees at once that STOODENT is not a BTS-only
+ * space. The second answer is always the one validated by a teacher.
  */
 const DEMOS = [
   {
-    filiere: 'IDA',
+    filiere: 'Licence 2 · Éco',
+    tags: ['microéconomie', 'élasticité'],
+    title: 'La demande passe de 100 à 80 quand le prix monte de 10 %. Quelle élasticité ?',
+    author: 'aya.eco · Licence 2',
+    answers: [
+      { who: 'ibrahim · BTS FCGE', badge: '', text: 'Demande −20 %, prix +10 % : e = −20 / 10 = −2.' },
+      { who: 'Prof. Diallo', badge: 'Prof', text: 'Exact. |e| > 1 : la demande est élastique.' },
+    ],
+  },
+  {
+    filiere: 'Prépa PCSI',
+    tags: ['mécanique', 'pendule'],
+    title: 'Pourquoi la période d’un pendule simple ne dépend pas de sa masse ?',
+    author: 'kader.pc · Prépa 1re année',
+    answers: [
+      { who: 'awa · Ingénieur 2', badge: '', text: 'Dans m·a = −m·g·sin θ, la masse se simplifie.' },
+      { who: 'Prof. Bamba', badge: 'Prof', text: 'Oui. Aux petits angles, T = 2π√(L/g).' },
+    ],
+  },
+  {
+    filiere: 'BTS IDA',
     tags: ['python', 'boucles'],
     title: 'Pourquoi ma boucle for range(1, 10) s’arrête à 9 au lieu de 10 ?',
     author: 'kouadio.ida · BTS 1',
     answers: [
-      { who: 'awa.ida', badge: '', text: 'La borne de fin de range() est exclue : il compte de 1 à 9.' },
+      { who: 'yao · Licence 3 Info', badge: '', text: 'La borne de fin de range() est exclue : il compte de 1 à 9.' },
       { who: 'Prof. Koné', badge: 'Prof', text: 'Exact. Écris range(1, 11) pour inclure 10.' },
-    ],
-  },
-  {
-    filiere: 'FCGE',
-    tags: ['tva', 'facturation'],
-    title: 'Comment retrouver la TVA d’une facture de 590 000 F TTC ?',
-    author: 'marie.fc · BTS 2',
-    answers: [
-      { who: 'ibrahim.fc', badge: '', text: 'HT = 590 000 / 1,18 = 500 000 F, donc TVA = 90 000 F.' },
-      { who: 'Prof. Diallo', badge: 'Prof', text: 'Bien. Taux normal de 18 %, vérifie les exonérations.' },
-    ],
-  },
-  {
-    filiere: 'RIT',
-    tags: ['échantillonnage', 'shannon'],
-    title: 'Pourquoi mon signal à 5 kHz apparaît à 1 kHz si j’échantillonne à 6 kHz ?',
-    author: 'yao.rit · BTS 2',
-    answers: [
-      { who: 'fatou.rit', badge: '', text: 'Shannon : fe > 2·fmax, donc il faut fe > 10 kHz ici.' },
-      { who: 'Prof. Bamba', badge: 'Prof', text: 'Oui : à 6 kHz, la raie à 5 kHz se replie à 1 kHz.' },
     ],
   },
 ];
 
 const PRINCIPLES = [
   'L’entraide reste gratuite',
-  'Ouvert à toutes les filières du BTS, pas seulement la RIT',
+  'Ouvert à tous les étudiants, quelles que soient l’école et la filière',
   'On explique le raisonnement, on ne donne pas juste la réponse',
   'On cite ses sources, on ne recopie pas',
 ];
@@ -233,10 +234,11 @@ export function Landing() {
       {/* NAV */}
       <header className="nav fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4 sm:gap-6 sm:px-8">
-          <Link href="/" aria-label="STOUDENT" className="shrink-0">
+          <Link href="/" aria-label="STOODENT" className="shrink-0">
             <Logo />
           </Link>
           <nav className="ml-6 hidden gap-6 text-sm text-ink-500 md:flex" aria-label="Sections">
+            <a href="#pour-qui" className="hover:text-ink-900">Pour qui ?</a>
             <a href="#exemples" className="hover:text-ink-900">Exemples</a>
             <a href="#fonctionnement" className="hover:text-ink-900">Fonctionnement</a>
             <a href="#fonctionnalites" className="hover:text-ink-900">Fonctionnalités</a>
@@ -271,7 +273,7 @@ export function Landing() {
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
           <div className="min-w-0">
             <p className="hero-fade mb-5 inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-medium">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-500" /> L’entraide des étudiants de toutes les filières du BTS
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-500" /> BTS, Licence, Master, prépa, ingénieur : tous les étudiants
             </p>
             <h1 className="font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.2rem]">
               {HEADLINE.map((w, i) => (
@@ -283,9 +285,13 @@ export function Landing() {
               ))}
             </h1>
             <p className="hero-fade mt-6 max-w-xl text-lg text-ink-500">
-              RIT, IDA, ELT, SEI, MSP, FCGE… STOUDENT réunit étudiants et
-              professeurs de <b className="font-semibold text-ink-900">toutes les filières du BTS</b> pour
-              poser des questions et partager des méthodes. Gratuitement.
+              Que vous soyez en BTS, Licence, Master ou dans une autre formation, peu importe votre
+              établissement ou votre filière : posez votre question, partagez vos connaissances et aidez
+              d’autres étudiants.
+            </p>
+            <p className="hero-fade mt-3 max-w-xl text-lg text-ink-500">
+              Sur STOODENT, un étudiant peut aider un autre étudiant, partout et gratuitement.{' '}
+              <b className="font-semibold text-ink-900">Le savoir n’a pas de campus.</b>
             </p>
             <div className="hero-fade mt-8 flex flex-wrap items-center gap-3">
               <Link href={authed ? '/questions/ask' : '/register'} className="btn-primary px-6 py-3 text-base">
@@ -301,7 +307,7 @@ export function Landing() {
             <BackedByKortex className="hero-fade mt-6" />
           </div>
 
-          {/* Animated Q&A threads, one filière at a time */}
+          {/* Animated Q&A threads, one training system at a time */}
           <div className="thread min-w-0 [perspective:1200px]">
             <div className="rounded-3xl border border-ink-200 bg-white p-5 shadow-[0_30px_80px_-20px_rgba(24,24,27,.25)]">
               {/* Stacked in one grid cell: the box keeps the height of the tallest. */}
@@ -368,7 +374,7 @@ export function Landing() {
                 ))}
               </div>
               <p className="mt-4 text-center text-[11px] text-ink-400">
-                Démonstration animée · exemples illustratifs, une filière par question
+                Démonstration animée · exemples illustratifs, des réponses venues d’autres écoles
               </p>
             </div>
           </div>
@@ -380,7 +386,7 @@ export function Landing() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-ink-200 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
           {[
             { to: 100, suffix: ' %', label: 'gratuit pour l’entraide, sans abonnement' },
-            { to: BTS_FILIERES.length, suffix: '', label: 'filières du BTS, la liste officielle du MESRS' },
+            { to: SYSTEMS.length, suffix: '', label: 'systèmes de formation : BTS, LMD, ingénieur, prépa' },
             { to: 5, suffix: '', label: 'TP de labo virtuel 3D inclus' },
           ].map((s) => (
             <div key={s.label} className="py-10 text-center sm:px-6">
@@ -441,33 +447,19 @@ export function Landing() {
         </div>
       </section>
 
-      {/* FILIERES */}
-      <section className="filieres mx-auto max-w-6xl px-4 py-24 sm:px-8">
+      {/* WHO IT IS FOR: one tab per training system */}
+      <section id="pour-qui" className="filieres mx-auto max-w-6xl scroll-mt-24 px-4 py-24 sm:px-8">
         <div className="reveal max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-ink-400">Pour qui ?</p>
           <h2 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
-            Toutes les filières du BTS. Pas seulement la RIT.
+            Votre école, votre filière. Une seule communauté.
           </h2>
           <p className="mt-4 text-lg text-ink-500">
-            Chaque question porte sa filière et sa matière : un étudiant en compta trouve les réponses
-            de compta, un développeur celles de programmation.
+            Chaque système a son onglet. Mais un étudiant en Master peut aider un BTS, un préparationnaire
+            un étudiant en Licence : une réponse n’est jamais réservée à une école.
           </p>
         </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {BTS_FILIERES.map((f) => (
-            <Link
-              key={f.code}
-              href={`/questions?filiere=${encodeURIComponent(f.code)}`}
-              className="filiere-chip group rounded-2xl border border-ink-200 p-4 transition hover:border-ink-900"
-            >
-              <span className="font-display text-lg font-semibold">{f.code}</span>
-              <span className="mt-1 block text-sm text-ink-500 group-hover:text-ink-900">{f.name}</span>
-            </Link>
-          ))}
-        </div>
-        <p className="filiere-chip mt-4 text-sm text-ink-500">
-          Votre filière n’y est pas ? Indiquez-la à l’inscription : elle rejoint la liste.
-        </p>
+        <SystemsTabs />
       </section>
 
       {/* LAB */}
@@ -551,7 +543,7 @@ export function Landing() {
             href={authed ? '/questions/ask' : '/register'}
             className="mt-9 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-ink-900 transition hover:bg-ink-200"
           >
-            {authed ? 'Poser une question' : 'Rejoindre STOUDENT'} <ArrowRight className="h-4 w-4" />
+            {authed ? 'Poser une question' : 'Rejoindre STOODENT'} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
@@ -567,7 +559,7 @@ export function Landing() {
             <Link href="/confidentialite" className="hover:text-ink-900">Confidentialité</Link>
             <Link href="/login" className="hover:text-ink-900">Connexion</Link>
           </nav>
-          <p>© {new Date().getFullYear()} STOUDENT</p>
+          <p>© {new Date().getFullYear()} STOODENT</p>
         </div>
       </footer>
     </div>

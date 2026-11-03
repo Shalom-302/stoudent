@@ -83,7 +83,7 @@
   overflow-y: hidden;
 }
 
-/* Pill buttons of the STOUDENT landing (ported from the shaapi landing). */
+/* Pill buttons of the STOODENT landing (ported from the shaapi landing). */
 @layer components {
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-800;

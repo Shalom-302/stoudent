@@ -94,7 +94,7 @@ class Settings(BaseSettings):
     # Token
     TOKEN_ALGORITHM: str = 'HS256'
     TOKEN_EXPIRE_SECONDS: int = 60 * 60 * 24 * 1  # access token lifetime
-    # STOUDENT keeps members signed in: the refresh token is rotated on every
+    # STOODENT keeps members signed in: the refresh token is rotated on every
     # use, so this is the idle limit, not a hard one (60 days without a visit).
     TOKEN_REFRESH_EXPIRE_SECONDS: int = 60 * 60 * 24 * 60  # refresh token lifetime
     # One session per device: signing in on the phone must not sign the laptop out.

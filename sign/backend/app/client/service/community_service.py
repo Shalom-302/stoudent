@@ -1,4 +1,4 @@
-"""STOUDENT community: the question feed, answers, votes, resources, reports.
+"""STOODENT community: the question feed, answers, votes, resources, reports.
 
 Counters (score, answer_count) are denormalised on the rows and kept in step
 here, so the feed is one indexed query rather than a GROUP BY over votes.
@@ -46,7 +46,7 @@ LIKERS_SHOWN = 3
 LIKERS_PAGE = 100
 
 # Shown in the filters before the community has created its own.
-# The BTS filières STOUDENT opens with (codes; names live in client/lib/community.ts).
+# The BTS filières STOODENT opens with (codes; names live in client/lib/community.ts).
 DEFAULT_FILIERES = programme.codes()
 
 def _excerpt(text: str) -> str:
@@ -79,7 +79,7 @@ async def _profiles_by_user(db, user_ids: set[int]) -> dict[int, StudentProfile]
 
 def _author(user: User, profile: StudentProfile | None) -> dict:
     return {
-        # No pseudo: a deleted account, or one created before STOUDENT. Never
+        # No pseudo: a deleted account, or one created before STOODENT. Never
         # fall back to the email or number.
         'pseudo': user.pseudo or ('Membre supprimé' if not user.status else f'membre-{user.x_id[-6:]}'),
         'filiere': profile.filiere if profile else None,
@@ -807,7 +807,7 @@ class CommunityService:
             return {'score': target.score, 'my_vote': obj.value}
 
     # -- Resources ----------------------------------------------------------
-    # A library of links: the document stays on the site that hosts it, STOUDENT
+    # A library of links: the document stays on the site that hosts it, STOODENT
     # keeps where to find it and who it comes from.
 
     @staticmethod

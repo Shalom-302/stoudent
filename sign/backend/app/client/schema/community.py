@@ -1,4 +1,4 @@
-"""Schemas for the STOUDENT community (questions, answers, resources, reports)."""
+"""Schemas for the STOODENT community (questions, answers, resources, reports)."""
 from datetime import datetime
 from typing import Literal
 

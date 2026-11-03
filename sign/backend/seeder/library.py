@@ -1,9 +1,10 @@
-"""The BTS library: links to sujets, corrigés, cours and TD hosted elsewhere.
+"""The library: links to sujets, corrigés, cours and TD hosted elsewhere.
 
     python -m backend.cli seed-library
 
-The catalogue lives in ``seeder/data/library_bts.json`` (title, link, filière,
-matière, type, session, source, author). STOUDENT stores the link and the
+The catalogue lives in ``seeder/data/library_*.json`` (one file per system:
+``library_bts.json``, ``library_universite.json``...; title, link, filière,
+matière, type, session, source, author). STOODENT stores the link and the
 attribution only: the student opens the document on the site that hosts it,
 which keeps the author's rights and the site's audience intact.
 
@@ -25,7 +26,7 @@ import backend.models  # noqa: F401  (every table registered for create_table)
 from backend.database.db_postgres import async_db_session, create_table
 from backend.models.community import Resource
 
-DATA = Path(__file__).parent / 'data' / 'library_bts.json'
+DATA_DIR = Path(__file__).parent / 'data'
 # The account the catalogue is filed under. Its number is in the 225 00 range,
 # which no Ivorian operator assigns, like the demo accounts.
 LIBRARY_PSEUDO = 'bibliotheque'
@@ -34,7 +35,11 @@ FIELDS = ('title', 'filiere', 'subject', 'kind', 'chapter', 'session_year', 'sou
 
 
 async def seed() -> int:
-    entries: list[dict] = json.loads(DATA.read_text(encoding='utf-8'))
+    entries: list[dict] = []
+    for path in sorted(DATA_DIR.glob('library_*.json')):
+        entries += json.loads(path.read_text(encoding='utf-8'))
+    # The same link in two files: the first one wins.
+    entries = list({e['url']: e for e in reversed(entries)}.values())[::-1]
     created = updated = 0
     # On a fresh database the community tables come from create_all, which the
     # API runs at startup, after this seeder: create them now (no-op otherwise).

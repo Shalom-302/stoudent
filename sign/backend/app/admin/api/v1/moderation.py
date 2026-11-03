@@ -1,4 +1,4 @@
-"""STOUDENT moderation, inside SignManager: the report queue and visibility.
+"""STOODENT moderation, inside SignManager: the report queue and visibility.
 
 Admin-only, guarded by role like the rest of the back-office.
 """

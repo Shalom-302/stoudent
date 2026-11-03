@@ -1,8 +1,8 @@
 {
-  "name": "stoudent-client",
+  "name": "stoodent-client",
   "version": "0.1.0",
   "private": true,
-  "description": "STOUDENT - student mutual-aid network for every BTS filière, with a virtual lab.",
+  "description": "STOODENT - mutual-aid network for every student (BTS, LMD, prépa, engineering schools), with a virtual lab.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

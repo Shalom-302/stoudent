@@ -1,4 +1,4 @@
-"""WhatsApp announcements from SignManager ("nouvelle mise à jour sur STOUDENT").
+"""WhatsApp announcements from SignManager ("nouvelle mise à jour sur STOODENT").
 
 Only members who ticked the WhatsApp consent receive anything, whatever the
 audience, even when an admin picks them one by one. Messages leave strictly one
@@ -63,11 +63,11 @@ def _render(obj: BroadcastParam) -> str:
     # A path like "/bibliotheque" becomes a full link to the site.
     if link.startswith('/') and _site():
         link = _site() + link
-    parts = [f'STOUDENT · {obj.title.strip()}', obj.message.strip()]
+    parts = [f'STOODENT · {obj.title.strip()}', obj.message.strip()]
     if link:
         parts.append(link)
-    stop = f'{_site()}/profile' if _site() else 'ton profil STOUDENT'
-    parts.append(f'Tu reçois ce message car tu as accepté les infos STOUDENT sur WhatsApp. Pour arrêter : {stop}')
+    stop = f'{_site()}/profile' if _site() else 'ton profil STOODENT'
+    parts.append(f'Tu reçois ce message car tu as accepté les infos STOODENT sur WhatsApp. Pour arrêter : {stop}')
     return '\n\n'.join(parts)
 
 

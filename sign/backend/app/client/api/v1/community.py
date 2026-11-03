@@ -1,4 +1,4 @@
-"""STOUDENT community: the question feed, answers, votes, resources, reports.
+"""STOODENT community: the question feed, answers, votes, resources, reports.
 
 Reading is public - a student lands on a question from a shared link before
 having an account. Writing requires a session.

@@ -15,6 +15,7 @@ import {
   User,
   X,
 } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
@@ -24,7 +25,9 @@ import { NotificationBell } from '@/components/community/notification-bell';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/auth-provider';
 import { useIsAdmin } from '@/features/auth/use-admin';
+import { labIsFor } from '@/lib/community';
 import { cn } from '@/lib/utils';
+import { studentService } from '@/services/student';
 
 interface NavItem {
   href: string;
@@ -32,6 +35,8 @@ interface NavItem {
   icon: React.ComponentType<{ className?: string }>;
   adminOnly?: boolean;
   authOnly?: boolean;
+  /** Only for the filières the virtual lab is made for (signals, telecom). */
+  labOnly?: boolean;
   /** Other paths that light this tab up (the Lab tab owns the whole lab area). */
   also?: string[];
 }
@@ -54,6 +59,7 @@ const NAV: NavItem[] = [
     label: 'Lab',
     icon: FlaskConical,
     authOnly: true,
+    labOnly: true,
     also: LAB_NAV.map((item) => item.href),
   },
   { href: '/profile', label: 'Profil', icon: User, authOnly: true },
@@ -61,7 +67,7 @@ const NAV: NavItem[] = [
 ];
 
 /**
- * Persistent chrome for STOUDENT: community tabs, plus the "Lab" tab
+ * Persistent chrome for STOODENT: community tabs, plus the "Lab" tab
  * whose pages get their own secondary bar. Also renders for visitors, who can
  * read questions and resources before signing up.
  *
@@ -75,7 +81,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isAdmin = useIsAdmin();
   const [open, setOpen] = React.useState(false);
 
-  const items = NAV.filter((item) => (!item.adminOnly || isAdmin) && (!item.authOnly || user));
+  // Each member sees what fits their profile: an economics student gets no
+  // oscilloscope lab tab. Admins keep everything.
+  const me = useQuery({ queryKey: ['student'], queryFn: studentService.me, enabled: Boolean(user) });
+  const showLab = isAdmin || labIsFor(me.data?.filiere);
+  const items = NAV.filter(
+    (item) => (!item.adminOnly || isAdmin) && (!item.authOnly || user) && (!item.labOnly || showLab),
+  );
 
   // Any navigation closes the sheet; leaving it open over the new page is the
   // classic mobile-menu bug.
@@ -109,7 +121,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-[1400px] items-center gap-4 px-4 py-3 sm:px-6">
-          <Link href={user ? '/questions' : '/'} className="shrink-0" aria-label="STOUDENT">
+          <Link href={user ? '/questions' : '/'} className="shrink-0" aria-label="STOODENT">
             <Logo />
           </Link>
 
@@ -255,7 +267,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ) : (
                 <div className="grid gap-2">
                   <Button asChild>
-                    <Link href="/register">Rejoindre STOUDENT</Link>
+                    <Link href="/register">Rejoindre STOODENT</Link>
                   </Button>
                   <Button variant="outline" asChild>
                     <Link href="/login">Connexion</Link>

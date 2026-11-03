@@ -1,4 +1,4 @@
-"""STOUDENT community: questions, answers, votes, resources and reports.
+"""STOODENT community: questions, answers, votes, resources and reports.
 
 Tags, filière and matière are plain strings rather than lookup tables: the MVP
 needs to filter on them, not administer them, and a student typing a new
@@ -121,7 +121,7 @@ class Vote(Base):
 class Resource(Base):
     """A link to an external course, documentation or video.
 
-    STOUDENT stores the link and its attribution, never a copy of the content.
+    STOODENT stores the link and its attribution, never a copy of the content.
     """
 
     __tablename__ = 'resource'

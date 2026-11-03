@@ -16,7 +16,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: 'Qui est responsable',
     body: (
       <>
-        STOUDENT est édité par Kortex. Pour toute question sur vos données, écrivez à{' '}
+        STOODENT est édité par Kortex. Pour toute question sur vos données, écrivez à{' '}
         <a href={`mailto:${PRIVACY_CONTACT}`} className="font-semibold underline underline-offset-4">
           {PRIVACY_CONTACT}
         </a>
@@ -54,7 +54,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         Votre pseudo, votre filière, votre niveau, votre réputation et ce que vous publiez. <b>Votre numéro n’est
-        jamais affiché</b> aux autres membres. Seuls les administrateurs de STOUDENT y ont accès, pour la modération
+        jamais affiché</b> aux autres membres. Seuls les administrateurs de STOODENT y ont accès, pour la modération
         et le support.
       </>
     ),
@@ -64,7 +64,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         Sans votre accord, nous n’utilisons votre numéro que pour les codes de vérification (inscription, mot de
-        passe oublié, changement de numéro). Si vous cochez « Infos STOUDENT sur WhatsApp », vous recevez aussi un
+        passe oublié, changement de numéro). Si vous cochez « Infos STOODENT sur WhatsApp », vous recevez aussi un
         message quand quelqu’un répond à votre question (une seule fois par question) et des informations utiles
         comme les dates d’examens. Vous pouvez retirer cet accord à tout moment dans votre profil. Nous ne vendons
         ni ne transmettons votre numéro à personne.
@@ -111,7 +111,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 export default function PrivacyPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-widest text-ink-400">STOUDENT</p>
+      <p className="text-sm font-semibold uppercase tracking-widest text-ink-400">STOODENT</p>
       <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight">Politique de confidentialité</h1>
       <p className="mt-3 text-ink-500">Ce que nous faisons de vos données, en clair. Mise à jour le {UPDATED}.</p>
       <div className="mt-10 space-y-8">

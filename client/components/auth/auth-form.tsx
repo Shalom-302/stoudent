@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/features/auth/auth-provider';
 import { ApiError } from '@/lib/api';
-import { BTS_FILIERES, LEVELS } from '@/lib/community';
+import { LEVELS, SYSTEMS } from '@/lib/community';
 import { cn } from '@/lib/utils';
 import { authService, OTP_REQUIRED_PREFIX } from '@/services/auth';
 
@@ -42,6 +42,8 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [identifier, setIdentifier] = React.useState('');
   const [phone, setPhone] = React.useState('');
   const [pseudo, setPseudo] = React.useState('');
+  // Training system first (BTS, LMD...): it decides the filière and level lists.
+  const [systemId, setSystemId] = React.useState<string>('');
   const [filiere, setFiliere] = React.useState('');
   const [otherFiliere, setOtherFiliere] = React.useState('');
   const [institution, setInstitution] = React.useState('');
@@ -61,6 +63,20 @@ export function AuthForm({ mode }: AuthFormProps) {
     router.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/questions');
   };
 
+  const system = SYSTEMS.find((s) => s.id === systemId);
+  const levels = system ? system.levels : LEVELS;
+
+  const chooseSystem = (id: string) => {
+    setSystemId(id);
+    // Lists change with the system: an "Autre" system means typing the filière.
+    setFiliere(id === OTHER ? OTHER : '');
+    setLevel('');
+  };
+
+  const chooseFiliere = (value: string) => {
+    setFiliere(value);
+  };
+
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
@@ -71,6 +87,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         return setError('Entrez un numéro WhatsApp valide (indicatif + numéro).');
       if (!/^[\p{L}\p{N}._-]{3,30}$/u.test(pseudo.trim()))
         return setError('Pseudo : 3 à 30 caractères, lettres, chiffres, « . », « _ » ou « - ».');
+      if (!systemId) return setError('Choisissez votre système de formation.');
       if (chosenFiliere.length < 2) return setError('Indiquez votre filière.');
       if (password.length < MIN_PASSWORD_LENGTH)
         return setError(`Le mot de passe doit faire au moins ${MIN_PASSWORD_LENGTH} caractères.`);
@@ -95,7 +112,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           setOtpPhone(challenge.phone);
           return;
         }
-        toast.success('Compte créé. Bienvenue sur STOUDENT !');
+        toast.success('Compte créé. Bienvenue sur STOODENT !');
       } else {
         await login(identifier.trim(), password);
         toast.success('Connexion réussie.');
@@ -123,7 +140,7 @@ export function AuthForm({ mode }: AuthFormProps) {
       <OtpScreen
         phone={otpPhone}
         onVerified={() => {
-          toast.success('Compte vérifié. Bienvenue sur STOUDENT !');
+          toast.success('Compte vérifié. Bienvenue sur STOODENT !');
           finish();
         }}
         onBack={() => {
@@ -201,39 +218,66 @@ export function AuthForm({ mode }: AuthFormProps) {
               </div>
             </fieldset>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="filiere">Filière</Label>
-              <select
-                id="filiere"
-                required
-                value={filiere}
-                onChange={(e) => setFiliere(e.target.value)}
-                className={selectClass}
-              >
-                <option value="" disabled>
-                  Choisir…
-                </option>
-                {(['industrielle', 'tertiaire'] as const).map((family) => (
-                  <optgroup key={family} label={family === 'industrielle' ? 'Filières industrielles' : 'Filières tertiaires'}>
-                    {BTS_FILIERES.filter((f) => f.family === family).map((f) => (
-                      <option key={f.code} value={f.code}>
-                        {f.code} · {f.name}
-                      </option>
-                    ))}
-                  </optgroup>
+            <fieldset>
+              <legend className="mb-1.5 text-sm font-medium text-ink-900">Je suis en</legend>
+              <div className="flex flex-wrap gap-2">
+                {[...SYSTEMS.map((s) => ({ id: s.id as string, label: s.label })), { id: OTHER, label: 'Autre' }].map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => chooseSystem(s.id)}
+                    aria-pressed={systemId === s.id}
+                    className={cn(
+                      'rounded-lg border px-3 py-2 text-sm font-medium transition-colors',
+                      systemId === s.id
+                        ? 'border-ink-900 bg-ink-900 text-white'
+                        : 'border-ink-200 text-ink-700 hover:bg-ink-50',
+                    )}
+                  >
+                    {s.label}
+                  </button>
                 ))}
-                <option value={OTHER}>Autre filière…</option>
-              </select>
-              {filiere === OTHER && (
-                <Input
-                  aria-label="Nom de votre filière"
-                  value={otherFiliere}
-                  onChange={(e) => setOtherFiliere(e.target.value)}
-                  placeholder="Nom de votre filière"
-                  maxLength={100}
-                />
-              )}
-            </div>
+              </div>
+            </fieldset>
+
+            {systemId && (
+              <div className="space-y-1.5">
+                <Label htmlFor="filiere">{system?.pick ?? 'Filière ou formation'}</Label>
+                {system && (
+                  <select
+                    id="filiere"
+                    required
+                    value={filiere}
+                    onChange={(e) => chooseFiliere(e.target.value)}
+                    className={selectClass}
+                  >
+                    <option value="" disabled>
+                      Choisir…
+                    </option>
+                    {system.groups.map((group) => (
+                      <optgroup key={group.title} label={group.title}>
+                        {group.items.map((item) => (
+                          <option key={item.code ?? item.name} value={item.code ?? item.name}>
+                            {item.code ? `${item.code} · ${item.name}` : item.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                    <option value={OTHER}>Autre…</option>
+                  </select>
+                )}
+                {filiere === OTHER && (
+                  <Input
+                    id={system ? undefined : 'filiere'}
+                    aria-label="Nom de votre filière"
+                    value={otherFiliere}
+                    onChange={(e) => setOtherFiliere(e.target.value)}
+                    placeholder="Ex. Droit privé, Génie électrique, Médecine…"
+                    maxLength={100}
+                  />
+                )}
+              </div>
+            )}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
@@ -244,6 +288,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                   id="institution"
                   value={institution}
                   onChange={(e) => setInstitution(e.target.value)}
+                  placeholder="Nom de votre établissement"
                   maxLength={200}
                 />
               </div>
@@ -253,7 +298,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 </Label>
                 <select id="level" value={level} onChange={(e) => setLevel(e.target.value)} className={selectClass}>
                   <option value="">—</option>
-                  {LEVELS.map((l) => (
+                  {levels.map((l) => (
                     <option key={l} value={l}>
                       {l}
                     </option>

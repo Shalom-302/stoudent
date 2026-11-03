@@ -25,7 +25,7 @@ class StudentProfile(Base):
     institution: Mapped[str | None] = mapped_column(sa.String(200), init=False, default=None)
     # Free-form academic level, e.g. "BTS RIT 1" - not the gamification level.
     level: Mapped[str | None] = mapped_column(sa.String(100), init=False, default=None)
-    # STOUDENT: the field of study (RIT, IDA, Télécoms...). Required at sign-up,
+    # STOODENT: the field of study (RIT, IDA, Télécoms...). Required at sign-up,
     # nullable only for the accounts created before it existed.
     filiere: Mapped[str | None] = mapped_column(sa.String(100), init=False, index=True, default=None)
     # What the member declared at sign-up: 'student' or 'teacher'. A declared
@@ -33,7 +33,7 @@ class StudentProfile(Base):
     member_type: Mapped[str] = mapped_column(
         sa.String(20), init=False, default='student', server_default='student'
     )
-    # Explicit consent to receive STOUDENT news on WhatsApp (exam dates...).
+    # Explicit consent to receive STOODENT news on WhatsApp (exam dates...).
     # Separate from the sign-up code: the number may be used for the account
     # without the member agreeing to messages. Never send to opted-out members.
     whatsapp_opt_in: Mapped[bool] = mapped_column(

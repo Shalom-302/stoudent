@@ -18,8 +18,8 @@ import { signManagerService, type ManagedStudent } from '@/services/signmanager'
 const TEMPLATES = [
   {
     label: 'Nouvelle mise à jour',
-    title: 'Nouvelle mise à jour sur STOUDENT',
-    message: 'STOUDENT vient d’évoluer : ',
+    title: 'Nouvelle mise à jour sur STOODENT',
+    message: 'STOODENT vient d’évoluer : ',
     link: '/',
   },
   {
@@ -70,7 +70,7 @@ function useDebounced<T>(value: T, delay = 400): T {
 }
 
 /**
- * WhatsApp announcements to members who accepted STOUDENT news on WhatsApp.
+ * WhatsApp announcements to members who accepted STOODENT news on WhatsApp.
  * The server only ever sends to consenting members, one message at a time
  * with pauses, so the gowa number is not flagged as spam.
  */
@@ -134,7 +134,7 @@ export function WhatsAppBroadcast() {
         <CardHeader>
           <CardTitle>Envoyer une annonce WhatsApp</CardTitle>
           <CardDescription>
-            Seuls les membres qui ont accepté les infos STOUDENT sur WhatsApp la reçoivent. Les messages partent un par
+            Seuls les membres qui ont accepté les infos STOODENT sur WhatsApp la reçoivent. Les messages partent un par
             un, avec des pauses, pour protéger le numéro.
           </CardDescription>
         </CardHeader>
@@ -396,7 +396,7 @@ function BroadcastHistory({ items }: { items: BroadcastItem[] }) {
             return (
               <li key={b.x_id} className="text-sm">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="min-w-0 truncate font-medium">{b.message.split('\n')[0].replace(/^STOUDENT · /, '')}</p>
+                  <p className="min-w-0 truncate font-medium">{b.message.split('\n')[0].replace(/^STOODENT · /, '')}</p>
                   <span
                     className={cn(
                       'shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase',

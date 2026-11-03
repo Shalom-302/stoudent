@@ -207,7 +207,7 @@ export function ShareWhatsAppButton({
 
   const share = () => {
     const url = `${window.location.origin}/questions/${questionXId}`;
-    const text = `${title}\nQui peut m’aider ? Réponds sur STOUDENT : ${url}`;
+    const text = `${title}\nQui peut m’aider ? Réponds sur STOODENT : ${url}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     communityService
       .share(questionXId)

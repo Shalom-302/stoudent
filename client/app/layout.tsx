@@ -10,11 +10,11 @@ const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 
 
 export const metadata: Metadata = {
   title: {
-    default: 'STOUDENT — Le réseau d’entraide étudiante',
-    template: '%s · STOUDENT',
+    default: 'STOODENT — Le réseau d’entraide étudiante',
+    template: '%s · STOODENT',
   },
   description:
-    'Posez vos questions, partagez vos connaissances et entraidez-vous gratuitement, entre étudiants et professeurs de toutes les filières du BTS.',
+    'Posez vos questions, partagez vos connaissances et entraidez-vous gratuitement, entre étudiants et professeurs de toutes les écoles : BTS, université, prépa, écoles d’ingénieur.',
 };
 
 export const viewport: Viewport = {

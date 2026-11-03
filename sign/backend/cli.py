@@ -85,7 +85,7 @@ async def seed_labs() -> int:
 
 
 async def seed_library() -> int:
-    """Seed the BTS library (links to sujets, corrigés, cours, TD). Idempotent."""
+    """Seed the library (links to sujets, corrigés, cours, TD), every system. Idempotent."""
     from backend.seeder.library import seed
 
     return await seed()
@@ -114,7 +114,7 @@ def main() -> int:
     )
 
     sub.add_parser(
-        "seed-library", help="Seed the BTS library (links and attribution, never copies)"
+        "seed-library", help="Seed the library (links and attribution, never copies)"
     )
 
     args = parser.parse_args()

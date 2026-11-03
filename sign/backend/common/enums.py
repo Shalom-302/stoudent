@@ -82,7 +82,7 @@ class Role(Enum):
     ADMIN = "admin"
     MENTOR = "mentor"
     COMPANY = "company"
-    # STOUDENT: a verified teacher (granted from SignManager, never self-assigned).
+    # STOODENT: a verified teacher (granted from SignManager, never self-assigned).
     TEACHER = "teacher"
 
 class Appointment_status(Enum):

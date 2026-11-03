@@ -130,7 +130,7 @@ class CRUDUser(CRUDBase[User]):
         """
         salt = text_captcha(5)
         # Identity columns are init=False on the model (email became optional
-        # with STOUDENT), and the profile fields (filiere, level...) belong to
+        # with STOODENT), and the profile fields (filiere, level...) belong to
         # StudentProfile, so build the row from the auth fields only.
         new_user = self.model(password=get_hash_password(f'{obj.password}{salt}'), salt=salt)
         new_user.email = obj.email

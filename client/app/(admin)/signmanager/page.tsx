@@ -29,7 +29,7 @@ export default function SignManagerPage() {
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink-900">SignManager</h1>
         <p className="mt-1 text-sm text-ink-500">
-          Vue d’ensemble de STOUDENT : membres, modération de la communauté, et progression au labo.
+          Vue d’ensemble de STOODENT : membres, modération de la communauté, et progression au labo.
         </p>
       </header>
 

@@ -17,13 +17,13 @@ class User(Base):
     x_id: Mapped[str] = mapped_column(sa.String(32), init=False, unique=True, default=get_id)
     firstname: Mapped[str] = mapped_column(sa.String, init=False, nullable=True)
     lastname: Mapped[str] = mapped_column(sa.String, init=False, index=True, nullable=True)
-    # STOUDENT: the WhatsApp number is the account identifier (digits only,
+    # STOODENT: the WhatsApp number is the account identifier (digits only,
     # country code included). Nullable + unique: Postgres allows several NULLs,
     # so accounts created before the switch (email only) remain valid.
     phone: Mapped[str | None] = mapped_column(sa.String, init=False, index=True, unique=True, nullable=True, default=None)
     # Public name shown on questions and answers.
     pseudo: Mapped[str | None] = mapped_column(sa.String(40), init=False, index=True, unique=True, nullable=True, default=None)
-    # Optional since STOUDENT: the phone is enough to sign up.
+    # Optional since STOODENT: the phone is enough to sign up.
     email: Mapped[str | None] = mapped_column(sa.String(200), init=False, index=True, unique=True, nullable=True, default=None)
     password: Mapped[str] = mapped_column(sa.String, nullable=False)
     salt: Mapped[str] = mapped_column(sa.String, nullable=True)

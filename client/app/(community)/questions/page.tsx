@@ -12,8 +12,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/features/auth/auth-provider';
+import { SYSTEMS, filiereName, systemOf } from '@/lib/community';
 import { cn } from '@/lib/utils';
 import { communityService, type QuestionSort } from '@/services/community';
+import { studentService } from '@/services/student';
 
 const SORTS: { value: QuestionSort; label: string }[] = [
   { value: 'recent', label: 'Récentes' },
@@ -29,8 +31,17 @@ function Feed() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
 
+  // A signed-in member lands on their own filière ("Ma filière"); the whole
+  // community stays one tab away (?vue=tout). Filters organise, never wall off.
+  const me = useQuery({ queryKey: ['student'], queryFn: studentService.me, enabled: Boolean(user) });
+  const mine = me.data?.filiere?.trim() || undefined;
+  const mySystem = systemOf(mine, me.data?.level);
+  const wantsAll = params.get('vue') === 'tout';
+  const mineView = Boolean(mine) && !params.get('filiere') && !wantsAll;
+  const profileReady = !user || me.isFetched;
+
   const filters = {
-    filiere: params.get('filiere') ?? undefined,
+    filiere: params.get('filiere') ?? (mineView ? mine : undefined),
     subject: params.get('subject') ?? undefined,
     tag: params.get('tag') ?? undefined,
     q: params.get('q') ?? undefined,
@@ -55,7 +66,18 @@ function Feed() {
   const feed = useQuery({
     queryKey: ['community', 'questions', filters, user?.x_id ?? 'anon'],
     queryFn: () => communityService.questions(filters),
+    enabled: profileReady,
   });
+
+  // The filière list, the member's own system first, then the others, then
+  // the filières the community typed itself.
+  const filiereGroups = React.useMemo(() => {
+    const all = [...new Set([...(meta.data?.filieres ?? []), ...(mine ? [mine] : [])])];
+    const ordered = mySystem ? [mySystem, ...SYSTEMS.filter((s) => s !== mySystem)] : SYSTEMS;
+    const groups = ordered.map((s) => ({ label: s.label, items: all.filter((f) => systemOf(f) === s) }));
+    groups.push({ label: 'Autres filières', items: all.filter((f) => !systemOf(f)) });
+    return groups.filter((g) => g.items.length > 0);
+  }, [meta.data, mySystem, mine]);
 
   return (
     <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_260px]">
@@ -63,7 +85,7 @@ function Feed() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-3xl font-semibold tracking-tight">
-              {filters.filiere ? `Questions · ${filters.filiere}` : 'Toutes les questions'}
+              {filters.filiere ? `Questions · ${filiereName(filters.filiere)}` : 'Toutes les questions'}
             </h1>
             <p className="mt-1 text-sm text-ink-500">
               {feed.data ? `${feed.data.total} question${feed.data.total > 1 ? 's' : ''}` : '…'}
@@ -77,6 +99,28 @@ function Feed() {
             </Link>
           </Button>
         </div>
+
+        {mine && (
+          <div className="mt-5 flex rounded-lg border border-ink-200 p-0.5 text-sm" role="tablist" aria-label="Vue">
+            {[
+              { active: mineView, label: 'Ma filière', go: () => router.push(pathname) },
+              { active: wantsAll && !params.get('filiere'), label: 'Toutes les questions', go: () => router.push(`${pathname}?vue=tout`) },
+            ].map((tab) => (
+              <button
+                key={tab.label}
+                role="tab"
+                aria-selected={tab.active}
+                onClick={tab.go}
+                className={cn(
+                  'flex-1 rounded-md px-3 py-1.5 font-medium sm:flex-none',
+                  tab.active ? 'bg-ink-900 text-white' : 'text-ink-600 hover:text-ink-900',
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <form
           className="mt-6 flex gap-2"
@@ -120,17 +164,21 @@ function Feed() {
           <select
             aria-label="Filière"
             value={filters.filiere ?? ''}
-            onChange={(e) => setParam({ filiere: e.target.value || undefined })}
+            onChange={(e) => setParam({ filiere: e.target.value || undefined, vue: e.target.value ? undefined : 'tout' })}
             className="h-9 rounded-lg border border-ink-200 bg-white px-2 text-sm"
           >
             <option value="">Toutes les filières</option>
-            {meta.data?.filieres.map((f) => (
-              <option key={f} value={f}>
-                {f}
-              </option>
+            {filiereGroups.map((g) => (
+              <optgroup key={g.label} label={g.label}>
+                {g.items.map((f) => (
+                  <option key={f} value={f}>
+                    {filiereName(f)}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
-          {(filters.filiere || filters.tag || filters.q || filters.subject) && (
+          {((filters.filiere && !mineView) || filters.tag || filters.q || filters.subject) && (
             <button
               className="text-xs text-ink-500 underline underline-offset-4 hover:text-ink-900"
               onClick={() => {
@@ -144,7 +192,7 @@ function Feed() {
         </div>
 
         <div className="mt-6 space-y-4">
-          {feed.isLoading &&
+          {(feed.isLoading || !profileReady) &&
             Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="rounded-2xl border border-ink-200 p-5">
                 <div className="flex items-center gap-2.5">
@@ -159,8 +207,18 @@ function Feed() {
           {feed.isError && <p className="rounded-2xl border border-ink-200 p-5 text-sm text-red-700">{(feed.error as Error).message}</p>}
           {feed.data?.items.length === 0 && (
             <div className="rounded-2xl border border-ink-200 p-10 text-center">
-              <p className="font-display text-lg font-semibold">Aucune question ici pour l’instant.</p>
+              <p className="font-display text-lg font-semibold">
+                {mineView ? `Pas encore de question en ${filiereName(mine!)}.` : 'Aucune question ici pour l’instant.'}
+              </p>
               <p className="mt-1 text-sm text-ink-500">Soyez le premier : posez la vôtre.</p>
+              {mineView && (
+                <Link
+                  href={`${pathname}?vue=tout`}
+                  className="mt-3 inline-block text-sm font-semibold underline underline-offset-4"
+                >
+                  Parcourir toutes les questions de la communauté
+                </Link>
+              )}
             </div>
           )}
           {feed.data?.items.map((q) => (
