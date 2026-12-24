@@ -2,6 +2,7 @@ import '../../features/auth/domain/entities/auth_user.dart';
 import 'mock_community.dart';
 import 'mock_library.dart';
 import 'mock_profile.dart';
+import 'mock_progress.dart';
 
 /// « Base de données » en mémoire partagée par toutes les *datasources*
 /// simulées (`AppEnvironment.useMockData == true`).
@@ -33,6 +34,10 @@ class MockStore {
   /// (`mock_profile.dart`). Les notifications renvoient aux questions de
   /// [community].
   late MockProfile profile = MockProfile(community);
+
+  /// Progression et badges des comptes de démonstration
+  /// (`mock_progress.dart`).
+  late MockProgress progress = MockProgress();
 
   int _sequence = 100;
 

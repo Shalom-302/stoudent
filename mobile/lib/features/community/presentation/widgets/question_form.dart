@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/config/app_theme.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -29,6 +30,7 @@ class QuestionForm extends ConsumerStatefulWidget {
     this.defaultTitle,
     this.defaultFiliere,
     this.defaultSubject,
+    this.openCamera = false,
     this.onOpenQuestion,
   });
 
@@ -39,6 +41,9 @@ class QuestionForm extends ConsumerStatefulWidget {
   final String? defaultTitle;
   final String? defaultFiliere;
   final String? defaultSubject;
+
+  /// Lance l'appareil photo dès l'ouverture du formulaire.
+  final bool openCamera;
 
   final String submitLabel;
   final String pendingLabel;
@@ -93,6 +98,24 @@ class _QuestionFormState extends ConsumerState<QuestionForm> {
       _title.addListener(_scheduleSimilar);
       _scheduleSimilar();
     }
+    if (widget.openCamera && !_editing) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openCamera());
+    }
+  }
+
+  /// « Photographier mon exercice » : l'appareil photo s'ouvre sans attendre
+  /// que le champ photo, plus bas dans le formulaire, soit affiché.
+  Future<void> _openCamera() async {
+    if (!mounted || _imageUrl != null) return;
+    final path = await pickAndUploadPhoto(
+      context,
+      ref,
+      ImageSource.camera,
+      onUploading: (value) {
+        if (mounted) setState(() => _uploading = value);
+      },
+    );
+    if (path != null && mounted) setState(() => _imageUrl = path);
   }
 
   @override

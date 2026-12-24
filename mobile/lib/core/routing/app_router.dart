@@ -17,8 +17,10 @@ import '../../features/library/presentation/screens/documents_screen.dart';
 import '../../features/library/presentation/screens/filiere_screen.dart';
 import '../../features/library/presentation/screens/propose_resource_screen.dart';
 import '../../features/navigation/navigation_container.dart';
+import '../../features/plus/presentation/screens/plus_screen.dart';
 import '../../features/profile/presentation/screens/account_screen.dart';
 import '../../features/profile/presentation/screens/edit_profile_screen.dart';
+import '../../features/progress/presentation/screens/progress_screen.dart';
 import 'app_routes.dart';
 
 /// Pont entre Riverpod et GoRouter.
@@ -110,6 +112,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             title: query['title'],
             filiere: query['filiere'],
             subject: query['subject'],
+            openCamera: query['camera'] == '1',
           );
         },
       ),
@@ -160,6 +163,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.account,
         builder: (context, state) => const AccountScreen(),
+      ),
+      // --- Progression, abonnement ---
+      GoRoute(
+        path: AppRoutes.progress,
+        builder: (context, state) => const ProgressScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.plus,
+        builder: (context, state) => const PlusScreen(),
       ),
       // Une GoRoute par écran plein (détail, formulaire) du domaine.
       // L'identifiant d'URL est un entier :

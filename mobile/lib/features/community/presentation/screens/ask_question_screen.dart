@@ -10,13 +10,22 @@ import '../widgets/community_ui.dart';
 import '../widgets/question_form.dart';
 
 /// Écran « Poser une question ». [title], [filiere] et [subject] préremplissent
-/// le formulaire quand on vient d'une fiche de la bibliothèque.
+/// le formulaire quand on vient d'une fiche de la bibliothèque. [openCamera]
+/// lance l'appareil photo dès l'arrivée (bouton « Photographier mon
+/// exercice » de l'accueil).
 class AskQuestionScreen extends ConsumerWidget {
-  const AskQuestionScreen({super.key, this.title, this.filiere, this.subject});
+  const AskQuestionScreen({
+    super.key,
+    this.title,
+    this.filiere,
+    this.subject,
+    this.openCamera = false,
+  });
 
   final String? title;
   final String? filiere;
   final String? subject;
+  final bool openCamera;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,6 +50,7 @@ class AskQuestionScreen extends ConsumerWidget {
                 defaultTitle: title,
                 defaultFiliere: filiere,
                 defaultSubject: subject,
+                openCamera: openCamera,
                 submitLabel: 'Publier la question',
                 pendingLabel: 'Publication…',
                 onOpenQuestion: (xId) =>

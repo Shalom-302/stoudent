@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../auth/presentation/controllers/auth_controller.dart';
 import '../community/presentation/screens/questions_feed_screen.dart';
+import '../home/presentation/screens/home_screen.dart';
 import '../library/presentation/screens/library_screen.dart';
 import '../notifications/presentation/controllers/notifications_controller.dart';
 import '../notifications/presentation/screens/notifications_screen.dart';
 import '../notifications/presentation/widgets/notifications_tab_icon.dart';
 import '../profile/presentation/screens/profile_screen.dart';
+import 'navigation_tab.dart';
 
 /// Coquille de l'application connectée : les onglets et leur barre de
 /// navigation.
@@ -24,14 +26,18 @@ class NavigationContainer extends ConsumerStatefulWidget {
 }
 
 class _NavigationContainerState extends ConsumerState<NavigationContainer> {
-  int _selectedIndex = 0;
-
   @override
   Widget build(BuildContext context) {
     // Lu ici pour que les onglets suivent un changement de rôle.
     ref.watch(authControllerProvider.select((s) => s.user));
 
+    // L'onglet ouvert vit dans un fournisseur : l'accueil peut en ouvrir un
+    // autre (fil des questions, bibliothèque).
+    final tab = ref.watch(navigationTabProvider);
+
+    // Même ordre que `AppTab`.
     final screens = <Widget>[
+      const HomeScreen(),
       const QuestionsFeedScreen(),
       const LibraryScreen(),
       const NotificationsScreen(),
@@ -40,7 +46,7 @@ class _NavigationContainerState extends ConsumerState<NavigationContainer> {
 
     // Le nombre d'onglets peut changer avec le rôle : on reste dans les bornes.
     final selectedIndex =
-        _selectedIndex < screens.length ? _selectedIndex : screens.length - 1;
+        tab.index < screens.length ? tab.index : screens.length - 1;
 
     return Scaffold(
       // IndexedStack préserve l'état (position de scroll, filtres) de
@@ -49,7 +55,7 @@ class _NavigationContainerState extends ConsumerState<NavigationContainer> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) {
-          setState(() => _selectedIndex = index);
+          ref.read(navigationTabProvider.notifier).state = AppTab.values[index];
           // Ouvrir l'onglet Notifications, c'est les lire : tout est marqué
           // comme lu et la pastille tombe à zéro.
           if (screens[index] is NotificationsScreen) {
@@ -58,6 +64,11 @@ class _NavigationContainerState extends ConsumerState<NavigationContainer> {
         },
         destinations: const [
           NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: 'Accueil',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.forum_outlined),
             selectedIcon: Icon(Icons.forum_rounded),
             label: 'Questions',
@@ -65,12 +76,13 @@ class _NavigationContainerState extends ConsumerState<NavigationContainer> {
           NavigationDestination(
             icon: Icon(Icons.menu_book_outlined),
             selectedIcon: Icon(Icons.menu_book_rounded),
-            label: 'Bibliothèque',
+            // Cinq onglets : libellés courts, lisibles sur un écran de 320 px.
+            label: 'Biblio',
           ),
           NavigationDestination(
             icon: NotificationsTabIcon(),
             selectedIcon: NotificationsTabIcon(selected: true),
-            label: 'Notifications',
+            label: 'Alertes',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline_rounded),

@@ -24,6 +24,10 @@ class ApiEndpoints {
   static const String deleteAccount = '/auth/delete-account';
   static const String studentMe = '/students/me';
 
+  // --- Progression et badges ---
+  static const String studentProgress = '/students/me/progress';
+  static const String studentAchievements = '/students/me/achievements';
+
   // --- Communauté : questions, réponses ---
   static const String communityMeta = '/community/meta';
   static const String questions = '/community/questions';

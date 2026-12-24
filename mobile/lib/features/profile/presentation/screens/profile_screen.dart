@@ -90,6 +90,23 @@ class ProfileScreen extends ConsumerWidget {
             _LinkGroup(
               children: [
                 _LinkTile(
+                  icon: Icons.emoji_events_outlined,
+                  label: 'Ma progression',
+                  subtitle: 'Réputation, niveau et badges',
+                  onTap: () => context.push(AppRoutes.progress),
+                ),
+                _LinkTile(
+                  icon: Icons.workspace_premium_outlined,
+                  label: 'STOODENT+',
+                  subtitle: 'Tes questions en priorité',
+                  onTap: () => context.push(AppRoutes.plus),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _LinkGroup(
+              children: [
+                _LinkTile(
                   icon: Icons.edit_outlined,
                   label: 'Modifier mon profil',
                   onTap: () => context.push(AppRoutes.editProfile),

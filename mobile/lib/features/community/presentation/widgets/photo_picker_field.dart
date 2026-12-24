@@ -13,6 +13,69 @@ import 'post_image.dart';
 /// Poids maximal d'une photo, comme sur le site.
 const int maxPhotoMegabytes = 8;
 
+/// Prend une photo ([ImageSource.camera]) ou en choisit une dans la galerie,
+/// puis l'envoie. Renvoie le chemin servi par l'API, ou `null` si le membre
+/// annule, si l'appareil refuse ou si l'envoi échoue (le motif est affiché).
+Future<String?> pickAndUploadPhoto(
+  BuildContext context,
+  WidgetRef ref,
+  ImageSource source, {
+  ValueChanged<bool>? onUploading,
+}) async {
+  void unavailable() {
+    if (!context.mounted) return;
+    showCommunityMessage(
+      context,
+      source == ImageSource.camera
+          ? 'Appareil photo indisponible. Autorise l’accès dans les '
+              'réglages, ou choisis une photo de la galerie.'
+          : 'Galerie indisponible. Autorise l’accès aux photos dans les '
+              'réglages.',
+    );
+  }
+
+  XFile? picked;
+  try {
+    // Réduite avant l'envoi : les réseaux mobiles sont parfois lents.
+    picked = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 2400,
+      maxHeight: 2400,
+      imageQuality: 88,
+    );
+  } on PlatformException {
+    unavailable();
+    return null;
+  } on MissingPluginException {
+    // Plateforme sans appareil photo (bureau, tests).
+    unavailable();
+    return null;
+  }
+  if (picked == null || !context.mounted) return null;
+
+  final bytes = await File(picked.path).length();
+  if (!context.mounted) return null;
+  if (bytes > maxPhotoMegabytes * 1024 * 1024) {
+    showCommunityMessage(
+      context,
+      'Photo trop lourde ($maxPhotoMegabytes Mo maximum).',
+    );
+    return null;
+  }
+
+  onUploading?.call(true);
+  final result = await ref.read(uploadImageUseCaseProvider)(picked.path);
+  onUploading?.call(false);
+  if (!context.mounted) return null;
+  return result.fold(
+    (failure) {
+      showCommunityFailure(context, failure);
+      return null;
+    },
+    (path) => path,
+  );
+}
+
 /// Photo d'un exercice ou d'une solution manuscrite, prise avec l'appareil
 /// ou choisie dans la galerie. Elle est envoyée dès qu'elle est choisie
 /// (réencodée par le serveur, position GPS retirée) : publier n'envoie plus
@@ -73,49 +136,13 @@ class _PhotoPickerFieldState extends ConsumerState<PhotoPickerField> {
       ),
     );
     if (source == null || !mounted) return;
-
-    XFile? picked;
-    try {
-      // Réduite avant l'envoi : les réseaux mobiles sont parfois lents.
-      picked = await ImagePicker().pickImage(
-        source: source,
-        maxWidth: 2400,
-        maxHeight: 2400,
-        imageQuality: 88,
-      );
-    } on PlatformException {
-      if (mounted) {
-        showCommunityMessage(
-          context,
-          source == ImageSource.camera
-              ? 'Appareil photo indisponible. Autorise l’accès dans les '
-                  'réglages, ou choisis une photo de la galerie.'
-              : 'Galerie indisponible. Autorise l’accès aux photos dans les '
-                  'réglages.',
-        );
-      }
-      return;
-    }
-    if (picked == null || !mounted) return;
-
-    final bytes = await File(picked.path).length();
-    if (!mounted) return;
-    if (bytes > maxPhotoMegabytes * 1024 * 1024) {
-      showCommunityMessage(
-        context,
-        'Photo trop lourde ($maxPhotoMegabytes Mo maximum).',
-      );
-      return;
-    }
-
-    _setUploading(true);
-    final result = await ref.read(uploadImageUseCaseProvider)(picked.path);
-    _setUploading(false);
-    if (!mounted) return;
-    result.fold(
-      (failure) => showCommunityFailure(context, failure),
-      (path) => widget.onChanged(path),
+    final path = await pickAndUploadPhoto(
+      context,
+      ref,
+      source,
+      onUploading: _setUploading,
     );
+    if (path != null && mounted) widget.onChanged(path);
   }
 
   @override

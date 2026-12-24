@@ -11,7 +11,8 @@ class AppRoutes {
   static const String register = '/register';
   static const String forgotPassword = '/forgot-password';
 
-  /// Les quatre onglets (Questions, Bibliothèque, Notifications, Profil).
+  /// Les cinq onglets (Accueil, Questions, Bibliothèque, Notifications,
+  /// Profil). L'onglet ouvert est tenu par `navigationTabProvider`.
   static const String home = '/home';
 
   // --- Communauté ---
@@ -22,13 +23,16 @@ class AppRoutes {
   static const String editQuestion = '/questions/:xId/edit';
   static String editQuestionOf(String xId) => '/questions/$xId/edit';
 
-  /// Formulaire prérempli (depuis une fiche de la bibliothèque).
+  /// Formulaire prérempli (depuis une fiche de la bibliothèque). [camera] :
+  /// l'appareil photo s'ouvre dès l'arrivée (« Photographier mon exercice »).
   static String askQuestionWith({
     String? title,
     String? filiere,
     String? subject,
+    bool camera = false,
   }) {
     final query = <String, String>{
+      if (camera) 'camera': '1',
       if (title != null && title.isNotEmpty) 'title': title,
       if (filiere != null && filiere.isNotEmpty) 'filiere': filiere,
       if (subject != null && subject.isNotEmpty) 'subject': subject,
@@ -63,4 +67,8 @@ class AppRoutes {
   // --- Profil ---
   static const String editProfile = '/profile/edit';
   static const String account = '/profile/account';
+
+  // --- Progression, abonnement ---
+  static const String progress = '/progress';
+  static const String plus = '/plus';
 }
